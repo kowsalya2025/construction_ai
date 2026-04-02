@@ -1,0 +1,521 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .banner {
+     padding: 80px 60px;
+      position: relative;
+      width: 100%;
+      height: 400px; /* adjust to match your image height */
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+ 
+    /* ── Background image ── */
+.banner__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+ 
+    /* Dark overlay to match the blue-tinted dimming in the original */
+  .banner__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 20, 40, 0.65); /* IMPORTANT */
+  z-index: 1;
+}
+ 
+    /* Content sits above overlay */
+    .banner__content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 40px;
+      max-width: 900px;
+    }
+ 
+    .banner__title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+      font-weight: 700;
+      color: #f5c518; /* golden yellow */
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    }
+ 
+    .banner__subtitle {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      font-size: clamp(0.78rem, 1.4vw, 1rem);
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.65;
+      letter-spacing: 0.01em;
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+
+
+    /* main */
+/* Main container */
+.services {
+  width: 85%;
+  margin: auto;
+  padding: 40px 0;
+}
+
+/* Row layout */
+.service-row {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  margin-bottom: 70px;
+}
+
+/* Reverse row */
+.service-row.reverse {
+  flex-direction: row-reverse;
+}
+
+/* Image section */
+.service-img {
+  width: 50%;
+  display: flex;
+  justify-content: center;
+}
+
+/* Image box */
+.img-box {
+  position: relative;
+  width: 100%;
+  max-width: 550px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Image */
+.img-box img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+
+/* WHITE FRAME EFFECT */
+.img-box::after {
+  content: "";
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  right: 25px;
+  bottom: 25px;
+  border: 2px solid white;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all 0.4s ease;
+  border-radius: 10px;
+}
+
+/* Hover animation */
+.img-box:hover::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Content */
+.service-content {
+  width: 50%;
+  /* background: #f3f4f6; */
+  padding: 40px;
+  border-radius: 12px;
+}
+
+/* Text */
+.service-content h2 {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.service-content h4 {
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.service-content p {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+/* List */
+.service-content ul {
+  padding-left: 20px;
+  margin-bottom: 20px;
+  list-style-type: disc; 
+}
+
+.service-content ul li {
+  margin-bottom: 8px;
+  font-size: 18px;
+  margin-top: 5px;
+}
+
+/* Orange bullet */
+.service-content ul li::marker {
+  color: #f59e0b;
+  font-size: 20px;
+}
+
+/* Button */
+.btn {
+  background: #f59e0b;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+/* Button hover */
+.btn:hover {
+  background: #d97706;
+}
+
+
+
+/* last section */
+.cta-section {
+  position: relative;
+  background: url("{% static 'website/images/lasthome.png' %}") center/cover no-repeat;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Dark overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 20, 40, 0.75);
+}
+
+/* Content */
+.cta-content {
+  position: relative;
+  max-width: 800px;
+  z-index: 2;
+}
+
+.cta-content h2 {
+  font-size: 40px;
+  line-height: 1.4;
+}
+
+.highlight {
+  color: #fbbf24;
+}
+
+
+/* Paragraph */
+.cta-content p {
+  margin: 20px 0;
+  color: #d1d5db;
+  line-height: 1.6;
+}
+
+/* Button */
+.cta-btn {
+  background: #f59e0b;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  color: #000;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.cta-btn span {
+  margin-left: 10px;
+}
+
+.cta-btn:hover {
+  background: #ffb703;
+}
+/* Features */
+.cta-features {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  font-size: 14px;
+}
+
+.cta-features span {
+  color: white
+}
+</style>
+
+
+<div class="banner">
+    <div class="banner__bg" style="background-image: url('{% static "website/images/how3.png" %}');"></div>
+    <div class="banner__overlay"></div>
+    <div class="banner__content">
+      <h1 class="banner__title">Building Excellence Across Every Project</h1>
+      <p class="banner__subtitle">
+        At BluePeak Infra & Constructions, we provide end-to-end construction solution -- from planning and design to execution and handover. Our structured process, expert team, and strict quality standards ensure reliable and lasting results.
+      </p>
+    </div>
+</div>
+
+
+<section class="services">
+
+  <!-- Row 1 -->
+  <div class="service-row">
+    
+    <div class="service-img">
+      <div class="img-box">
+        <img src="{% static 'website/images/c1.png'%}" alt="Residential">
+      </div>
+    </div>
+
+    <div class="service-content">
+      <h2>Residential Construction</h2>
+      <h4>Crafting Homes That Last Generations</h4>
+      <p>
+        We build independent houses, villas, duplex homes, and apartment units 
+        with superior quality materials and precision engineering.
+      </p>
+
+      <h3>What We Offer:</h3>
+      <ul>
+        <li>Custom architectural design</li>
+        <li>Structural engineering & foundation work</li>
+        <li>Premium material sourcing</li>
+        <li>40+ stage-wise quality checks</li>
+        <li>On-time project delivery</li>
+        <li>Transparent cost estimation</li>
+      </ul>
+
+      <button class="btn">Get Free Consultation</button>
+    </div>
+  </div>
+
+
+  <!-- Row 2 -->
+  <div class="service-row reverse">
+
+    <div class="service-img">
+      <div class="img-box">
+        <img src="{% static 'website/images/c2.png'%}" alt="Commercial">
+      </div>
+    </div>
+
+    <div class="service-content">
+      <h2>Commercial Construction</h2>
+      <h4>Smart Infrastructure for Growing Businesses</h4>
+      <p>
+        From office buildings to retail spaces and warehouses, we construct 
+        durable and scalable commercial structures.
+      </p>
+
+      <h3>What We Offer:</h3>
+      <ul>
+        <li>Office complexes</li>
+        <li>Retail & showroom spaces</li>
+        <li>Industrial buildings</li>
+        <li>Structural steel construction</li>
+        <li>Compliance & safety approvals</li>
+        <li>Project timeline management</li>
+      </ul>
+
+      <button class="btn">Discuss Your Project</button>
+    </div>
+
+  </div>
+
+
+
+  <!-- add more -->
+    <!-- Row 3 -->
+  <div class="service-row">
+    
+    <div class="service-img">
+      <div class="img-box">
+        <img src="{% static 'website/images/c3.png'%}" alt="Residential">
+      </div>
+    </div>
+
+    <div class="service-content">
+      <h2>Residential Construction</h2>
+      <h4>Crafting Homes That Last Generations</h4>
+      <p>
+        We build independent houses, villas, duplex homes, and apartment units 
+        with superior quality materials and precision engineering.
+      </p>
+
+      <h3>What We Offer:</h3>
+      <ul>
+        <li>Custom architectural design</li>
+        <li>Structural engineering & foundation work</li>
+        <li>Premium material sourcing</li>
+        <li>40+ stage-wise quality checks</li>
+        <li>On-time project delivery</li>
+        <li>Transparent cost estimation</li>
+      </ul>
+
+      <button class="btn">Get Free Consultation</button>
+    </div>
+  </div>
+
+
+  <!-- Row 4 -->
+  <div class="service-row reverse">
+
+    <div class="service-img">
+      <div class="img-box">
+        <img src="{% static 'website/images/c4.png'%}" alt="Commercial">
+      </div>
+    </div>
+
+    <div class="service-content">
+      <h2>Commercial Construction</h2>
+      <h4>Smart Infrastructure for Growing Businesses</h4>
+      <p>
+        From office buildings to retail spaces and warehouses, we construct 
+        durable and scalable commercial structures.
+      </p>
+
+      <h3>What We Offer:</h3>
+      <ul>
+        <li>Office complexes</li>
+        <li>Retail & showroom spaces</li>
+        <li>Industrial buildings</li>
+        <li>Structural steel construction</li>
+        <li>Compliance & safety approvals</li>
+        <li>Project timeline management</li>
+      </ul>
+
+      <button class="btn">Discuss Your Project</button>
+    </div>
+
+  </div>
+
+   <!-- Row 5 -->
+  <div class="service-row">
+    
+    <div class="service-img">
+      <div class="img-box">
+        <img src="{% static 'website/images/c5.png'%}" alt="Residential">
+      </div>
+    </div>
+
+    <div class="service-content">
+      <h2>Residential Construction</h2>
+      <h4>Crafting Homes That Last Generations</h4>
+      <p>
+        We build independent houses, villas, duplex homes, and apartment units 
+        with superior quality materials and precision engineering.
+      </p>
+
+      <h3>What We Offer:</h3>
+      <ul>
+        <li>Custom architectural design</li>
+        <li>Structural engineering & foundation work</li>
+        <li>Premium material sourcing</li>
+        <li>40+ stage-wise quality checks</li>
+        <li>On-time project delivery</li>
+        <li>Transparent cost estimation</li>
+      </ul>
+
+      <button class="btn">Get Free Consultation</button>
+    </div>
+  </div>
+
+
+  <!-- Row 6 -->
+  <div class="service-row reverse">
+
+    <div class="service-img">
+      <div class="img-box">
+        <img src="{% static 'website/images/c6.png'%}" alt="Commercial">
+      </div>
+    </div>
+
+    <div class="service-content">
+      <h2>Commercial Construction</h2>
+      <h4>Smart Infrastructure for Growing Businesses</h4>
+      <p>
+        From office buildings to retail spaces and warehouses, we construct 
+        durable and scalable commercial structures.
+      </p>
+
+      <h3>What We Offer:</h3>
+      <ul>
+        <li>Office complexes</li>
+        <li>Retail & showroom spaces</li>
+        <li>Industrial buildings</li>
+        <li>Structural steel construction</li>
+        <li>Compliance & safety approvals</li>
+        <li>Project timeline management</li>
+      </ul>
+
+      <button class="btn">Discuss Your Project</button>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- last section -->
+ <section class="cta-section">
+  <div class="overlay"></div>
+
+  <div class="cta-content">
+    <h2>
+      <span class="dot"></span>
+      Ready to Transform Your <br>
+      <span class="highlight">Construction Project?</span>
+    </h2>
+
+    <p>
+      Join hundreds of successful projects built with premium materials, expert guidance,
+      and unmatched reliability. Get started in minutes with our streamlined process.
+    </p>
+
+    <button class="cta-btn">
+      Book Free Consultation <span>›</span>
+    </button>
+
+    <div class="cta-features">
+      <span>● ISO Certified</span>
+      <span>● Quality Assured</span>
+      <span>● Trusted Partner</span>
+    </div>
+  </div>
+
+  <!-- Curved bottom -->
+  <div class="curve"></div>
+</section>
+
+{% endblock %}

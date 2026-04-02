@@ -1,0 +1,377 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}BluePeak Infra & Constructions{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'website/css/main.css' %}">
+  <link rel="stylesheet" href="{% static 'website/css/aiagent.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  {% block extra_css %}{% endblock %}
+</head>
+<style>
+    /* =====================================================
+   NAVBAR
+   ===================================================== */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: #ffffff;
+  box-shadow: 0 2px 16px rgba(13,27,53,0.10);
+  height: 80px;
+}
+
+.nav-container {
+  max-width: 1280px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.nav-logo-img {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  justify-content: center;
+}
+
+.nav-link {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 14.5px;
+  color: #333333;
+  padding: 6px 0;
+  position: relative;
+  transition: color 0.3s ease;
+  white-space: nowrap;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0; right: 0;
+  height: 2.5px;
+  background: var(--gold);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.nav-link:hover,
+.nav-link.active {
+  color: var(--gold);
+}
+.nav-link.active::after,
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.btn-consultation {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold);
+  color: #ffffff;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 12px 24px;
+  border-radius: 6px;
+  border: 2px solid var(--gold);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.3s ease, border-color 0.3s ease,
+              opacity 0.3s ease, transform 0.3s ease;
+}
+.btn-consultation .btn-arrow {
+  font-size: 20px;
+  line-height: 1;
+  transition: transform 0.3s ease;
+}
+.btn-consultation:hover {
+  background: var(--gold-dark);
+  border-color: var(--gold-dark);
+  opacity: 0.93;
+  transform: translateX(3px);
+}
+.btn-consultation:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.hamburger span {
+  display: block;
+  height: 2.5px;
+  background: var(--navy);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+@media (max-width: 900px) {
+  .nav-links,
+  .btn-consultation {
+    display: none;
+  }
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    position: absolute;
+    top: 80px; left: 0; right: 0;
+    background: #ffffff;
+    padding: 16px 32px 24px;
+    box-shadow: 0 8px 24px rgba(13,27,53,0.12);
+    z-index: 999;
+  }
+  .nav-links.open li {
+    width: 100%;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .nav-links.open .nav-link {
+    display: block;
+    padding: 14px 0;
+    font-size: 15px;
+  }
+  .btn-consultation.open {
+    display: inline-flex;
+    margin: 16px 32px;
+  }
+}
+
+    /* =====================================================
+   FOOTER
+   ===================================================== */
+.footer {
+  background: #0d1b35;
+  color: rgba(255,255,255,0.75);
+  padding: 60px 32px 0;
+}
+
+.footer-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1.4fr 1.4fr;
+  gap: 48px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.footer-brand .footer-logo-img {
+  width: 200px;
+  margin-bottom: 20px;
+}
+.footer-brand p {
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.65);
+  max-width: 300px;
+}
+
+.footer-col h4 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--white);
+  margin-bottom: 20px;
+  letter-spacing: 0.3px;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-col ul li a {
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.60);
+  transition: color 0.25s ease, padding-left 0.25s ease;
+  display: inline-block;
+}
+.footer-col ul li a:hover {
+  color: var(--gold);
+  padding-left: 4px;
+}
+
+.footer-contact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.55;
+}
+.footer-icon {
+  font-size: 17px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #f5a623;
+  filter: none;
+}
+
+.footer-bottom {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 0;
+  text-align: center;
+  font-size: 13px;
+  color: rgba(255,255,255,0.35);
+}
+
+@media (max-width: 1024px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+}
+@media (max-width: 600px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .footer-brand .footer-logo-img {
+    width: 160px;
+  }
+}
+</style>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+
+    <a href="{% url 'home' %}" class="nav-logo">
+      <img src="{% static 'website/images/logo.png' %}" alt="BluePeak Logo" class="nav-logo-img"/>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="{% url 'home' %}"     class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
+      <li><a href="{% url 'services' %}" class="nav-link {% if request.resolver_match.url_name == 'services' %}active{% endif %}">Services</a></li>
+      <li><a href="{% url 'projects' %}" class="nav-link {% if request.resolver_match.url_name == 'projects' %}active{% endif %}">Projects</a></li>
+      <li><a href="{% url 'about' %}"    class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a></li>
+      <li><a href="{% url 'contact' %}"  class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a></li>
+    </ul>
+
+    <a href="{% url 'contact' %}" class="btn-consultation">
+      Free Consultation
+      <span class="btn-arrow">&#8250;</span>
+    </a>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+
+  </div>
+</nav>
+
+  <!-- Page Content -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+ <!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-brand">
+      <img src="{% static 'website/images/logo.png' %}" alt="BluePeak Logo" class="footer-logo-img"/>
+      <p>Premium construction materials with guaranteed quality, price protection, and 24/7 support for your projects.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="{% url 'about' %}">About</a></li>
+        <li><a href="{% url 'services' %}">Services</a></li>
+        <li><a href="{% url 'projects' %}">Projects</a></li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Our Services</h4>
+      <ul>
+        <li><a href="#">Residential Construction</a></li>
+        <li><a href="#">Commercial Construction</a></li>
+        <li><a href="#">Maintenance Services</a></li>
+        <li><a href="#">Interior Planning &amp; Designing</a></li>
+        <li><a href="#">Renovation &amp; Remodeling</a></li>
+        <li><a href="#">Architectural Plans &amp; Approvals</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <ul class="footer-contact-list">
+        <li>
+          <span class="footer-icon">⚲</span>
+          123 Construction Ave, Building District, City 12345
+        </li>
+        <li>
+          <span class="footer-icon">✆</span>
+          +91-1234567890
+        </li>
+        <li>
+          <span class="footer-icon">✉</span>
+          info@supportconstruction.com
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 BluePeak Infra &amp; Constructions. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script>
+  window.AI_AGENT_IMAGE_URL = "{% static 'website/images/aiagent.png' %}?v=3";
+</script>
+
+  <script src="{% static 'website/js/main.js' %}"></script>
+  <script src="{% static 'website/js/aiagent.js' %}?v=3"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

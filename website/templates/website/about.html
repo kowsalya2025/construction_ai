@@ -1,0 +1,729 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block content %}
+  
+  <style>
+     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --gold: #E8A020;
+      --dark-navy: #0D1B2A;
+      --white: #ffffff;
+      --light-gray: #f5f5f5;
+      --text-dark: #1a1a1a;
+      --text-muted: #666;
+    }
+ 
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-dark);
+      background: #fff;
+    }
+ 
+    /* ════════════════════════════════════════
+       HERO WRAPPER
+       - .hero-bg  : the actual background image area
+       - .stats-row: absolutely positioned so it straddles
+                     the bottom edge of .hero-bg (half in / half out)
+       - padding-bottom on wrapper = half the card height so
+         the white section below clears the cards
+    ════════════════════════════════════════ */
+    .hero-wrapper {
+      position: relative;
+      background: #fff;
+      padding-bottom: 64px; /* half the card height (~128px/2) */
+      margin-top: 50px;
+    }
+ 
+    .hero-bg {
+      position: relative;
+      width: 100%;
+      background: url("{% static 'website/images/project.png' %}") center/cover no-repeat;
+      /* fallback colour if image missing */
+      background-color: #1a2a3a;
+      padding: 44px 20px 100px; /* big bottom pad keeps text away from overlapping cards */
+      text-align: center;
+    }
+ 
+    /* dark overlay */
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 18, 32, 0.60);
+    }
+ 
+    .hero-text {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+ 
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3.2vw, 2.55rem);
+      color: var(--gold);
+      line-height: 1.22;
+      margin-bottom: 13px;
+      font-style: italic;
+    }
+ 
+    .hero-text p {
+      color: rgba(255,255,255,0.87);
+      font-size: clamp(0.78rem, 1.05vw, 0.91rem);
+      line-height: 1.78;
+      font-weight: 300;
+    }
+ 
+    /* ── 4 stat cards ──
+       Centred absolute strip; sits so its vertical midpoint
+       aligns with the bottom edge of .hero-bg               */
+    .stats-row {
+      position: absolute;
+      /* hero-bg bottom = hero-bg height from top of wrapper
+         we want the cards centred on that edge, so
+         bottom = padding-bottom - half-card-height = 64 - 64 = 0px
+         from wrapper bottom ... simpler: just anchor to hero-bg bottom */
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 850px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      z-index: 20;
+    }
+ 
+    .stat-card {
+      background: #fff;
+      border-radius: 7px;
+      padding: 22px 12px 18px;
+      text-align: center;
+      box-shadow: 0 6px 26px rgba(0,0,0,0.14);
+      border: 1px solid #e6e6e6;
+      border-bottom: 4px solid var(--gold); /* gold bottom accent exactly like screenshot */
+    }
+ 
+    .stat-card .number {
+      display: block;
+      font-size: clamp(1.5rem, 2.4vw, 2rem);
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+ 
+    .stat-card .label {
+      font-size: clamp(0.68rem, 0.95vw, 0.8rem);
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+ 
+    /* ════════════════════════════════════════
+       OUR STORY
+    ════════════════════════════════════════ */
+    .story-section {
+      max-width: 1200px;
+      margin: 72px auto 52px;
+      padding: 0 40px;
+      display: grid;
+      grid-template-columns: 1fr 450px;
+      gap: 50px;
+      align-items: start;
+    }
+ 
+    .story-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+ 
+    .story-text p {
+      font-size: 0.875rem;
+      line-height: 1.9;
+      color: #444;
+    }
+ 
+    .story-images {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+ 
+    .story-images .img-main {
+      width: 100%;
+      height: 255px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+    }
+ 
+    .story-images .img-secondary {
+      width: 78%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 6px;
+      align-self: center;
+      display: block;
+    }
+ 
+    /* ════════════════════════════════════════
+       MISSION / VISION
+    ════════════════════════════════════════ */
+    .mv-section {
+      max-width: 860px;
+      margin: 0 auto 64px;
+      padding: 0 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+ 
+    .mv-card {
+      border-radius: 14px;
+      padding: 40px 32px;
+      text-align: center;
+    }
+ 
+    .mv-card.mission { background: var(--dark-navy); color: #fff; }
+    .mv-card.vision  { background: var(--gold);      color: #fff; }
+ 
+    .mv-icon-wrap {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mv-card.mission .mv-icon-wrap { background: rgba(255,255,255,0.13); }
+    .mv-card.vision  .mv-icon-wrap { background: rgba(255,255,255,0.28); }
+ 
+    .mv-icon-wrap img {
+     border-radius: 50%;
+    }
+ 
+    .mv-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 14px; }
+    .mv-card p  { font-size: 0.84rem; line-height: 1.8; opacity: 0.93; }
+ 
+    /* ════════════════════════════════════════
+       CORE VALUES
+    ════════════════════════════════════════ */
+    .values-section {
+      background: var(--light-gray);
+      padding: 58px 40px 64px;
+      text-align: center;
+    }
+ 
+    .values-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      margin-bottom: 38px;
+    }
+ 
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+ 
+    .value-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 32px 20px 28px;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.06);
+    }
+ 
+    .val-icon {
+        width: 90px;
+        height: 90px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    .val-icon img{
+        width: 90px;
+        height: 90px;
+    }
+ 
+    .value-card h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 10px; }
+    .value-card p  { font-size: 0.78rem; color: var(--text-muted); line-height: 1.72; }
+ 
+    /* ════════════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════════════ */
+    @media (max-width: 820px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .hero-wrapper { padding-bottom: 128px; } /* 2 rows × 64px */
+ 
+      .story-section { grid-template-columns: 1fr; padding: 0 20px; margin-top: 148px; }
+      .story-images .img-main { height: 220px; }
+ 
+      .mv-section { grid-template-columns: 1fr; padding: 0 20px; }
+      .values-grid { grid-template-columns: repeat(2, 1fr); }
+      .values-section { padding: 40px 20px; }
+    }
+ 
+    @media (max-width: 480px) {
+      .stats-row { width: 96%; gap: 10px; }
+      .hero-wrapper { padding-bottom: 136px; }
+    }
+
+      /* ── Section ── */
+  .team-section {
+    background: #fff;
+    padding: 70px 40px 80px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+  }
+ 
+  .team-header {
+    margin-bottom: 52px;
+  }
+ 
+  .team-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 10px;
+    letter-spacing: -0.3px;
+  }
+ 
+  .team-header p {
+    font-size: 0.92rem;
+    color: #777;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+  }
+ 
+  /* ── Grid ── */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+ 
+  /* ── Card ── */
+  .team-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* left-align like screenshot */
+    gap: 0;
+  }
+ 
+  /* ── Image wrapper (circle) ── */
+  .team-img-wrap {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+    cursor: pointer;
+    /* clip the zoom to the circle */
+    overflow: hidden;
+  }
+ 
+  .team-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+ 
+    /* smooth zoom transition */
+    transition: transform 0.42s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                filter 0.42s ease;
+    transform-origin: center center;
+    will-change: transform;
+  }
+ 
+  /* Orange tint overlay — hidden by default */
+  .team-img-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: rgba(232, 160, 32, 0.28); /* light orange */
+    opacity: 0;
+    transition: opacity 0.38s ease;
+    pointer-events: none;
+  }
+ 
+  /* Animated ring border */
+  .hover-ring {
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    transition: border-color 0.38s ease,
+                inset 0.38s ease,
+                box-shadow 0.38s ease;
+    pointer-events: none;
+  }
+ 
+  /* ══ HOVER STATE ══ */
+  .team-img-wrap:hover img {
+    transform: scale(1.10);         /* zoom in */
+  }
+ 
+  .team-img-wrap:hover::after {
+    opacity: 1;                     /* orange tint appears */
+  }
+ 
+  .team-img-wrap:hover .hover-ring {
+    inset: -6px;
+    border-color: #E8A020;          /* gold / orange ring */
+    box-shadow: 0 0 0 4px rgba(232, 160, 32, 0.18);
+  }
+ 
+  /* ── Text ── */
+  .team-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 5px;
+    text-align: left;
+  }
+ 
+  .team-card > p {
+    font-size: 0.84rem;
+    color: #666;
+    font-weight: 400;
+    text-align: left;
+  }
+ 
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    .team-grid { grid-template-columns: repeat(2, 1fr); gap: 36px 24px; }
+    .team-card { align-items: center; }
+    .team-card h3, .team-card > p { text-align: center; }
+  }
+ 
+  @media (max-width: 500px) {
+    .team-grid { grid-template-columns: 1fr 1fr; gap: 28px 12px; }
+    .team-img-wrap { width: 140px; height: 140px; }
+    .team-section { padding: 50px 20px 60px; }
+  }
+
+
+  /* last section */
+.cta-section {
+  position: relative;
+  background: url("{% static 'website/images/lasthome.png' %}") center/cover no-repeat;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Dark overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 20, 40, 0.75);
+}
+
+/* Content */
+.cta-content {
+  position: relative;
+  max-width: 800px;
+  z-index: 2;
+}
+
+.cta-content h2 {
+  font-size: 40px;
+  line-height: 1.4;
+}
+
+.highlight {
+  color: #fbbf24;
+}
+
+
+/* Paragraph */
+.cta-content p {
+  margin: 20px 0;
+  color: #d1d5db;
+  line-height: 1.6;
+}
+
+/* Button */
+.cta-btn {
+  background: #f59e0b;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  color: #000;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.cta-btn span {
+  margin-left: 10px;
+}
+
+.cta-btn:hover {
+  background: #ffb703;
+}
+/* Features */
+.cta-features {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  font-size: 14px;
+}
+
+.cta-features span {
+  color: white
+}
+  </style>
+</head>
+<body>
+ 
+<!-- ══════════════════════════════════════════
+     HERO + OVERLAPPING STATS CARDS
+══════════════════════════════════════════ -->
+<div class="hero-wrapper">
+ 
+  <div class="hero-bg">
+    <div class="hero-text">
+      <h1>Building Landmarks. Delivering Excellence.</h1>
+      <p>At BluePeak Infra &amp; Constructions, every project reflects our commitment to quality, transparency, and timely
+         delivery. Explore our completed and ongoing projects across residential and commercial sectors.</p>
+    </div>
+  </div>
+ 
+  <div class="stats-row">
+    <div class="stat-card">
+      <span class="number">500+</span>
+      <span class="label">Happy Clients</span>
+    </div>
+    <div class="stat-card">
+      <span class="number">1,200+</span>
+      <span class="label">Projects Completed</span>
+    </div>
+    <div class="stat-card">
+      <span class="number">98.5%</span>
+      <span class="label">Satisfaction Rate</span>
+    </div>
+    <div class="stat-card">
+      <span class="number">24/7</span>
+      <span class="label">Support Available</span>
+    </div>
+  </div>
+ 
+</div>
+ 
+ 
+<!-- ══════════════════════════════════════════
+     OUR STORY
+══════════════════════════════════════════ -->
+<section class="story-section">
+  <div class="story-text">
+    <h2>Our Story</h2>
+    <p>
+      BluePeak Infra &amp; Constructions was founded with a clear mission — to bring
+      transparency, quality, and reliability into the construction industry. What
+      began as a small team of dedicated engineers and designers has grown into
+      a trusted partner for residential and commercial projects, delivering
+      structured planning, transparent pricing, and strict quality control at every
+      stage. Over the years, we have successfully completed hundreds of
+      projects, introduced advanced 3D design and VR walkthrough experiences,
+      and built long-lasting relationships based on trust and performance. At
+      BluePeak, we don't just construct buildings — we create strong foundations
+      for dreams, businesses, and future generations.
+    </p>
+  </div>
+ 
+  <div class="story-images">
+    <img class="img-main"
+         src="{% static 'website/images/c1.png' %}"
+         alt="BluePeak construction team"
+         onerror="this.style.cssText='width:100%;height:255px;background:#d4d4d4;display:block;border-radius:6px'"/>
+    <img class="img-secondary"
+         src="{% static 'website/images/c4.png' %}"
+         alt="Team meeting"
+         onerror="this.style.cssText='width:78%;height:150px;background:#bbb;display:block;border-radius:6px;margin-left:auto'"/>
+  </div>
+</section>
+ 
+ 
+<!-- ══════════════════════════════════════════
+     MISSION / VISION
+══════════════════════════════════════════ -->
+<div class="mv-section">
+ 
+  <div class="mv-card mission">
+    <div class="mv-icon-wrap">
+      <img src="{% static 'website/images/mission.png'%}" alt="">
+    </div>
+    <h3>Mission</h3>
+    <p>To deliver high-quality residential and commercial construction services with transparency, precision, and
+       timely execution. We are committed to maintaining strict quality standards, fair pricing, and structured project
+       management to ensure complete customer satisfaction at every stage.</p>
+  </div>
+ 
+  <div class="mv-card vision">
+    <div class="mv-icon-wrap">
+      <img src="{% static 'website/images/vision.jpg'%}" alt="">
+    </div>
+    <h3>Vision</h3>
+    <p>To become a trusted and leading construction brand known for innovation, reliability, and excellence in
+       engineering — building spaces that stand strong, inspire confidence, and create lasting value for generations.</p>
+  </div>
+ 
+</div>
+ 
+ 
+<!-- ══════════════════════════════════════════
+     CORE VALUES
+══════════════════════════════════════════ -->
+<section class="values-section">
+  <h2>Our Core Values</h2>
+ 
+  <div class="values-grid">
+ 
+    <div class="value-card">
+      <div class="val-icon" style="background:#EEEEFF;">
+        <img src="{% static 'website/images/about1.png' %}" alt="" width="30"
+             onerror="this.parentElement.innerHTML='🤝'"/>
+      </div>
+      <h4>Integrity</h4>
+      <p>We maintain complete transparency in pricing, communication, and project execution to build lasting trust.</p>
+    </div>
+ 
+    <div class="value-card">
+      <div class="val-icon" style="background:#EEFAF0;">
+        <img src="{% static 'website/images/about2.avif' %}" alt="" width="30"
+             onerror="this.parentElement.innerHTML='✅'"/>
+      </div>
+      <h4>Quality</h4>
+      <p>Strict quality checks and premium materials ensure every structure is strong, safe, and durable.</p>
+    </div>
+ 
+    <div class="value-card">
+      <div class="val-icon" style="background:#FFF5EE;">
+        <img src="{% static 'website/images/about3.png' %}" alt="" width="30"
+             onerror="this.parentElement.innerHTML='🏆'"/>
+      </div>
+      <h4>Commitment</h4>
+      <p>We are dedicated to delivering projects on time while maintaining the highest construction standards.</p>
+    </div>
+ 
+    <div class="value-card">
+      <div class="val-icon" style="background:#EEF7FF;">
+        <img src="{% static 'website/images/about4.png' %}" alt="" width="30"
+             onerror="this.parentElement.innerHTML='👥'"/>
+      </div>
+      <h4>Customer Focus</h4>
+      <p>We design and build every project around our client's vision, needs, and long-term satisfaction.</p>
+    </div>
+ 
+  </div>
+</section>
+
+<section class="team-section">
+  <div class="team-header">
+    <h2>Meet Our Team</h2>
+    <p>Experienced professionals dedicated to your success</p>
+  </div>
+ 
+  <div class="team-grid">
+ 
+    <div class="team-card">
+      <div class="team-img-wrap">
+        <img src="{% static 'website/images/p1.png' %}" alt="Robert Anderson"
+             onerror="this.src='https://i.pravatar.cc/220?img=11'"/>
+        <div class="hover-ring"></div>
+      </div>
+      <h3>Robert Anderson</h3>
+      <p>Chief Executive Officer</p>
+    </div>
+ 
+    <div class="team-card">
+      <div class="team-img-wrap">
+        <img src="{% static 'website/images/p2.png' %}" alt="Jennifer Martinez"
+             onerror="this.src='https://i.pravatar.cc/220?img=47'"/>
+        <div class="hover-ring"></div>
+      </div>
+      <h3>Jennifer Martinez</h3>
+      <p>Head of Design</p>
+    </div>
+ 
+    <div class="team-card">
+      <div class="team-img-wrap">
+        <img src="{% static 'website/images/p3.png' %}" alt="Michael Thompson"
+             onerror="this.src='https://i.pravatar.cc/220?img=12'"/>
+        <div class="hover-ring"></div>
+      </div>
+      <h3>Michael Thompson</h3>
+      <p>Project Manager</p>
+    </div>
+ 
+    <div class="team-card">
+      <div class="team-img-wrap">
+        <img src="{% static 'website/images/p4.png' %}" alt="Sarah Williams"
+             onerror="this.src='https://i.pravatar.cc/220?img=45'"/>
+        <div class="hover-ring"></div>
+      </div>
+      <h3>Sarah Williams</h3>
+      <p>Head of Design</p>
+    </div>
+ 
+  </div>
+</section>
+ 
+
+<!-- last section -->
+ <section class="cta-section">
+  <div class="overlay"></div>
+
+  <div class="cta-content">
+    <h2>
+      <span class="dot"></span>
+      Ready to Transform Your <br>
+      <span class="highlight">Construction Project?</span>
+    </h2>
+
+    <p>
+      Join hundreds of successful projects built with premium materials, expert guidance,
+      and unmatched reliability. Get started in minutes with our streamlined process.
+    </p>
+
+    <button class="cta-btn">
+      Book Free Consultation <span>›</span>
+    </button>
+
+    <div class="cta-features">
+      <span>● ISO Certified</span>
+      <span>● Quality Assured</span>
+      <span>● Trusted Partner</span>
+    </div>
+  </div>
+
+  <!-- Curved bottom -->
+  <div class="curve"></div>
+</section>
+
+{% endblock %}

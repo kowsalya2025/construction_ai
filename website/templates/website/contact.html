@@ -1,0 +1,620 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .banner {
+     padding: 80px 60px;
+      position: relative;
+      width: 100%;
+      height: 400px; /* adjust to match your image height */
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+ 
+    /* ── Background image ── */
+.banner__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+ 
+    /* Dark overlay to match the blue-tinted dimming in the original */
+  .banner__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 20, 40, 0.65); /* IMPORTANT */
+  z-index: 1;
+}
+ 
+    /* Content sits above overlay */
+    .banner__content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 40px;
+      max-width: 900px;
+    }
+ 
+    .banner__title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+      font-weight: 700;
+      color: #f5c518; /* golden yellow */
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    }
+ 
+    .banner__subtitle {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      font-size: clamp(0.78rem, 1.4vw, 1rem);
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.65;
+      letter-spacing: 0.01em;
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+
+
+/* main */
+.contact-section {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 48px;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 72px 48px 80px;
+    background: #fff;
+    font-family: 'Poppins', sans-serif;
+    align-items: start;
+  }
+ 
+  /* ── LEFT heading ── */
+  .contact-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.7rem, 2.8vw, 2.6rem);
+    font-weight: 700;
+    color: #111;
+    line-height: 1.22;
+    margin-bottom: 42px;
+  }
+  .contact-heading .gold { color: #E8A020; }
+ 
+  /* ── Info 2×2 grid ── */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+ 
+  .info-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #fff;
+    border: 1.5px solid #e8e8e8;
+    border-radius: 12px;
+    padding: 22px 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+ 
+  .info-icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #E8A020;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+ 
+  .info-icon svg { width: 22px; height: 22px; }
+ 
+  .info-body h4 {
+    font-size: 0.93rem;
+    font-weight: 600;
+    color: #111;
+    margin-bottom: 6px;
+  }
+ 
+  .info-body p {
+    font-size: 0.82rem;
+    color: #555;
+    line-height: 1.72;
+  }
+ 
+  /* ── RIGHT form card ── */
+  .contact-right { width: 100%; }
+ 
+  .form-card {
+    border: 1.5px solid #e0e0e0;
+    border-radius: 14px;
+    padding: 40px 38px 44px;
+    background: #fff;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+ 
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #111;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+ 
+  /* ── Form rows ── */
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+ 
+  .form-group { display: flex; flex-direction: column; gap: 7px; }
+  .form-group.full-width { grid-column: 1 / -1; }
+ 
+  .form-row:has(.full-width) { grid-template-columns: 1fr; }
+ 
+  label {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #333;
+  }
+ 
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 8px;
+    background: #f7f7f7;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.84rem;
+    color: #333;
+    outline: none;
+    transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+ 
+  input::placeholder, textarea::placeholder { color: #aaa; }
+ 
+  input:focus, select:focus, textarea:focus {
+    border-color: #E8A020;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(232,160,32,0.14);
+  }
+ 
+  textarea { resize: vertical; min-height: 110px; }
+ 
+  /* select arrow */
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 38px;
+    cursor: pointer;
+  }
+ 
+  /* ── Phone prefix wrapper ── */
+  .phone-wrap {
+    display: flex;
+    align-items: center;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 8px;
+    background: #f7f7f7;
+    overflow: hidden;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+ 
+  .phone-wrap:focus-within {
+    border-color: #E8A020;
+    box-shadow: 0 0 0 3px rgba(232,160,32,0.14);
+    background: #fff;
+  }
+ 
+  .phone-prefix {
+    padding: 12px 10px 12px 14px;
+    font-size: 0.84rem;
+    color: #444;
+    white-space: nowrap;
+    border-right: 1.5px solid #e0e0e0;
+    background: #f0f0f0;
+    user-select: none;
+  }
+ 
+  .phone-wrap input {
+    border: none;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    flex: 1;
+    padding: 12px 14px;
+  }
+ 
+  .phone-wrap input:focus { box-shadow: none; }
+ 
+  /* ── Submit button ── */
+  .submit-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 14px 36px;
+    background: #E8A020;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;          /* pill shape like screenshot */
+    cursor: pointer;
+    transition: background 0.28s, transform 0.2s, box-shadow 0.28s;
+    box-shadow: 0 4px 16px rgba(232,160,32,0.35);
+    letter-spacing: 0.3px;
+  }
+ 
+  .submit-btn:hover {
+    background: #cf8e18;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 22px rgba(232,160,32,0.45);
+  }
+ 
+  .submit-btn:active { transform: translateY(0); }
+ 
+  .btn-arrow {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+ 
+  .btn-arrow svg { width: 16px; height: 16px; }
+ 
+  /* ── Alert messages ── */
+  .alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    margin-bottom: 18px;
+  }
+  .alert--success { background: #eefaf0; color: #2e7d32; border: 1px solid #a5d6a7; }
+  .alert--error   { background: #fff0f0; color: #c62828; border: 1px solid #ef9a9a; }
+ 
+  /* ── Field errors ── */
+  .field-error {
+    font-size: 0.75rem;
+    color: #e53935;
+    margin-top: 2px;
+  }
+ 
+  /* ── Responsive ── */
+  @media (max-width: 960px) {
+    .contact-section { grid-template-columns: 1fr; padding: 48px 24px; gap: 40px; }
+  }
+ 
+  @media (max-width: 560px) {
+    .info-grid { grid-template-columns: 1fr; }
+    .form-row  { grid-template-columns: 1fr; }
+    .form-card { padding: 28px 20px 32px; }
+  }
+
+
+
+
+/* last section */
+.cta-section {
+  position: relative;
+  background: url("{% static 'website/images/lasthome.png' %}") center/cover no-repeat;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Dark overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 20, 40, 0.75);
+}
+
+/* Content */
+.cta-content {
+  position: relative;
+  max-width: 800px;
+  z-index: 2;
+}
+
+.cta-content h2 {
+  font-size: 40px;
+  line-height: 1.4;
+}
+
+.highlight {
+  color: #fbbf24;
+}
+
+
+/* Paragraph */
+.cta-content p {
+  margin: 20px 0;
+  color: #d1d5db;
+  line-height: 1.6;
+}
+
+/* Button */
+.cta-btn {
+  background: #f59e0b;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  color: #000;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.cta-btn span {
+  margin-left: 10px;
+}
+
+.cta-btn:hover {
+  background: #ffb703;
+}
+/* Features */
+.cta-features {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  font-size: 14px;
+}
+
+.cta-features span {
+  color: white
+}
+</style>
+
+
+<div class="banner">
+    <div class="banner__bg" style="background-image: url('{% static "website/images/how3.png" %}');"></div>
+    <div class="banner__overlay"></div>
+    <div class="banner__content">
+      <h1 class="banner__title">Building Excellence Across Every Project</h1>
+      <p class="banner__subtitle">
+        At BluePeak Infra & Constructions, we provide end-to-end construction solution -- from planning and design to execution and handover. Our structured process, expert team, and strict quality standards ensure reliable and lasting results.
+      </p>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     CONTACT SECTION
+══════════════════════════════════════════ -->
+<section class="contact-section">
+ 
+  <!-- LEFT SIDE -->
+  <div class="contact-left">
+    <h2 class="contact-heading">
+      We're here to <span class="gold">help,</span><br>
+      <span class="gold">anytime</span>
+    </h2>
+ 
+    <div class="info-grid">
+ 
+      <div class="info-card">
+        <div class="info-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+            <circle cx="12" cy="9" r="2.5"/>
+          </svg>
+        </div>
+        <div class="info-body">
+          <h4>Office Address</h4>
+          <p>BluePeak Infra &amp; Constructions<br>Chennai, Tamil Nadu, India</p>
+        </div>
+      </div>
+ 
+      <div class="info-card">
+        <div class="info-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5 19.79 19.79 0 01.18 2.86 2 2 0 012.18 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.15a16 16 0 006.94 6.94l1.41-1.42a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+          </svg>
+        </div>
+        <div class="info-body">
+          <h4>Phone Number</h4>
+          <p>+1 (555) 123-4567<br>+1 (555) 987-6543</p>
+        </div>
+      </div>
+ 
+      <div class="info-card">
+        <div class="info-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div class="info-body">
+          <h4>Email Address</h4>
+          <p>info@bluebeak.com<br>support@bluebeak.com</p>
+        </div>
+      </div>
+ 
+      <div class="info-card">
+        <div class="info-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <div class="info-body">
+          <h4>Business Hours</h4>
+          <p>Monday - Friday: 8:00 AM - 6:00 PM<br>
+             Saturday: 9:00 AM - 4:00 PM<br>
+             Sunday: Closed</p>
+        </div>
+      </div>
+ 
+    </div>
+  </div>
+ 
+  <!-- RIGHT SIDE — FORM -->
+  <div class="contact-right">
+    <div class="form-card">
+      <h3 class="form-title">Send Us a Message</h3>
+ 
+      {% if messages %}
+        {% for msg in messages %}
+          <div class="alert alert--{{ msg.tags }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+ 
+      <!-- ✅ action points to 'contact' — same URL, POST method -->
+      <form method="POST" action="{% url 'contact' %}" novalidate>
+        {% csrf_token %}
+ 
+        <div class="form-row">
+          <div class="form-group">
+            <label for="id_name">Name</label>
+            <input type="text" id="id_name" name="name"
+                   placeholder="Name"
+                   value="{{ form.name.value|default:'' }}"
+                   required/>
+            {% if form.name.errors %}<span class="field-error">{{ form.name.errors.0 }}</span>{% endif %}
+          </div>
+ 
+          <div class="form-group">
+            <label for="id_email">Email Address</label>
+            <input type="email" id="id_email" name="email"
+                   placeholder="Enter Email Address"
+                   value="{{ form.email.value|default:'' }}"
+                   required/>
+            {% if form.email.errors %}<span class="field-error">{{ form.email.errors.0 }}</span>{% endif %}
+          </div>
+        </div>
+ 
+        <div class="form-row">
+          <div class="form-group">
+            <label for="id_phone">Phone Number</label>
+            <div class="phone-wrap">
+              <span class="phone-prefix">🇮🇳&nbsp; +91-</span>
+              <input type="tel" id="id_phone" name="phone"
+                     placeholder="Phone Number"
+                     value="{{ form.phone.value|default:'' }}"/>
+            </div>
+            {% if form.phone.errors %}<span class="field-error">{{ form.phone.errors.0 }}</span>{% endif %}
+          </div>
+ 
+          <div class="form-group">
+            <label for="id_project_type">Project Type</label>
+            <select id="id_project_type" name="project_type">
+              <option value="" disabled {% if not form.project_type.value %}selected{% endif %}>Select type</option>
+              <option value="residential"    {% if form.project_type.value == 'residential'    %}selected{% endif %}>Residential</option>
+              <option value="commercial"     {% if form.project_type.value == 'commercial'     %}selected{% endif %}>Commercial</option>
+              <option value="industrial"     {% if form.project_type.value == 'industrial'     %}selected{% endif %}>Industrial</option>
+              <option value="infrastructure" {% if form.project_type.value == 'infrastructure' %}selected{% endif %}>Infrastructure</option>
+              <option value="renovation"     {% if form.project_type.value == 'renovation'     %}selected{% endif %}>Renovation</option>
+            </select>
+            {% if form.project_type.errors %}<span class="field-error">{{ form.project_type.errors.0 }}</span>{% endif %}
+          </div>
+        </div>
+ 
+        <div class="form-row">
+          <div class="form-group full-width">
+            <label for="id_location">Location</label>
+            <select id="id_location" name="location">
+              <option value="Chennai"      {% if form.location.value == 'Chennai'      %}selected{% endif %}>Chennai</option>
+              <option value="Coimbatore"   {% if form.location.value == 'Coimbatore'   %}selected{% endif %}>Coimbatore</option>
+              <option value="Madurai"      {% if form.location.value == 'Madurai'      %}selected{% endif %}>Madurai</option>
+              <option value="Salem"        {% if form.location.value == 'Salem'        %}selected{% endif %}>Salem</option>
+              <option value="Trichy"       {% if form.location.value == 'Trichy'       %}selected{% endif %}>Trichy</option>
+              <option value="Bangalore"    {% if form.location.value == 'Bangalore'    %}selected{% endif %}>Bangalore</option>
+              <option value="Hyderabad"    {% if form.location.value == 'Hyderabad'    %}selected{% endif %}>Hyderabad</option>
+              <option value="Mumbai"       {% if form.location.value == 'Mumbai'       %}selected{% endif %}>Mumbai</option>
+              <option value="Delhi"        {% if form.location.value == 'Delhi'        %}selected{% endif %}>Delhi</option>
+            </select>
+          </div>
+        </div>
+ 
+        <div class="form-row">
+          <div class="form-group full-width">
+            <label for="id_message">Message</label>
+            <textarea id="id_message" name="message"
+                      rows="4"
+                      placeholder="Write your message here...">{{ form.message.value|default:'' }}</textarea>
+            {% if form.message.errors %}<span class="field-error">{{ form.message.errors.0 }}</span>{% endif %}
+          </div>
+        </div>
+ 
+        <button type="submit" class="submit-btn">
+          Send Message
+          <span class="btn-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </span>
+        </button>
+ 
+      </form>
+    </div>
+  </div>
+ 
+</section>
+
+
+<!-- last section -->
+ <section class="cta-section">
+  <div class="overlay"></div>
+
+  <div class="cta-content">
+    <h2>
+      <span class="dot"></span>
+      Ready to Transform Your <br>
+      <span class="highlight">Construction Project?</span>
+    </h2>
+
+    <p>
+      Join hundreds of successful projects built with premium materials, expert guidance,
+      and unmatched reliability. Get started in minutes with our streamlined process.
+    </p>
+
+    <button class="cta-btn">
+      Book Free Consultation <span>›</span>
+    </button>
+
+    <div class="cta-features">
+      <span>● ISO Certified</span>
+      <span>● Quality Assured</span>
+      <span>● Trusted Partner</span>
+    </div>
+  </div>
+
+  <!-- Curved bottom -->
+  <div class="curve"></div>
+</section>
+
+{% endblock %}

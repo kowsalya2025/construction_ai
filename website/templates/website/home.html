@@ -1,0 +1,1728 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+
+  body{
+     font-family: 'Segoe UI', sans-serif;
+  }
+
+/* ================= HERO ================= */
+.hero {
+    position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* IMAGE BACKGROUND (REPLACE hero-slide) */
+.hero-bg-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-bg-img {
+position: absolute; 
+width: 120%;
+ height: 120%; 
+ top: -10%;
+  left: -10%;
+   object-fit: cover;
+
+  animation: zoomImg 3s ease-in-out infinite alternate;
+}
+
+/* ZOOM ANIMATION */
+@keyframes zoomImg {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.15);
+  }
+}
+
+
+/* OVERLAY (matches screenshot) */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to right,
+    rgba(8, 18, 40, 0.85) 0%,
+    rgba(8, 18, 40, 0.65) 45%,
+    rgba(8, 18, 40, 0.25) 100%
+  );
+}
+
+/* CONTENT */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1250px;
+  width: 100%;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+}
+
+/* LEFT TEXT */
+.hero-text {
+  max-width: 650px;
+}
+
+.hero-title {
+  font-size: 44px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.hero-highlight {
+  color: #f5a623;
+}
+
+.hero-subtitle {
+  color: rgba(255,255,255,0.85);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* ================= CARD ================= */
+.consultation-card {
+  width: 350px;         /* 🔥 fixed height */
+  padding: 24px;          /* reduce padding to fit content */
+  border-radius: 18px;
+  border: 2px solid #f5a623;
+
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+
+  display: flex;          /* 🔥 important */
+  flex-direction: column;
+  justify-content: space-between; /* evenly distribute */
+}
+
+.card-title {
+  text-align: center;
+  color: #fff;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+/* INPUTS */
+.form-input,
+.form-select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255,255,255,0.9);
+  font-size: 14px;
+}
+
+.form-label {
+  color: #fff;
+  font-size: 13px;
+  margin: 8px 0 5px;
+  display: block;
+}
+
+.form-input:focus,
+.form-select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(245,166,35,0.3);
+}
+
+/* PHONE */
+.phone-group {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.9);
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.phone-flag {
+  padding: 0 12px;
+  font-weight: bold;
+}
+
+/* BUTTON */
+.btn-book {
+  width: 100%;
+  padding: 14px;
+  border-radius: 50px;
+  background: linear-gradient(90deg, #f5a623, #f59e0b);
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.btn-book:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(245,166,35,0.4);
+}
+
+
+/* service section */
+/* =====================================================
+   OUR SERVICES SECTION
+   Add this to your main.css (replace old services CSS)
+   ===================================================== */
+
+.services-section {
+  background: #ffffff;
+  padding: 70px 48px 80px;
+  text-align: center;
+}
+
+.section-title {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(26px, 3.5vw, 40px);
+  color: var(--navy);
+  margin-bottom: 48px;
+}
+
+/* ── Grid ── */
+.services-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+/* =====================================================
+   SERVICE CARD
+   ===================================================== */
+.service-card {
+  background: #ffffff;
+  border-radius: 0;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+}
+
+/* ── Image wrapper ── */
+.service-card-img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.service-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: filter 0.4s ease, transform 0.4s ease;
+}
+
+/* ── Corner brackets (default - no hover) ── */
+/* Uses ::before and ::after on .service-card-img for corners */
+.service-card-img::before,
+.service-card-img::after {
+  content: '';
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  z-index: 3;
+  transition: width 0.4s ease, height 0.4s ease;
+  pointer-events: none;
+}
+
+/* Top-left corner */
+.service-card-img::before {
+  top: 12px;
+  left: 12px;
+  border-top: 2.5px solid #ffffff;
+  border-left: 2.5px solid #ffffff;
+}
+
+/* Bottom-right corner */
+.service-card-img::after {
+  bottom: 12px;
+  right: 12px;
+  border-bottom: 2.5px solid #ffffff;
+  border-right: 2.5px solid #ffffff;
+}
+
+/* Need 2 more corners (top-right, bottom-left) via extra spans */
+/* We use inner pseudo elements on a wrapper span */
+.service-card-img .corner-tr,
+.service-card-img .corner-bl {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  z-index: 3;
+  pointer-events: none;
+  transition: width 0.4s ease, height 0.4s ease;
+}
+.service-card-img .corner-tr {
+  top: 12px;
+  right: 12px;
+  border-top: 2.5px solid #ffffff;
+  border-right: 2.5px solid #ffffff;
+}
+.service-card-img .corner-bl {
+  bottom: 12px;
+  left: 12px;
+  border-bottom: 2.5px solid #ffffff;
+  border-left: 2.5px solid #ffffff;
+}
+
+/* ── Overlay (hidden by default) ── */
+.service-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(13, 27, 53, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 2;
+}
+
+/* ── View Details button ── */
+.btn-view-details {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--navy);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 12px 28px;
+  border-radius: 50px;
+  border: 2px solid var(--gold);
+  text-decoration: none;
+  white-space: nowrap;
+  transform: translateY(10px);
+  transition: transform 0.35s ease, background 0.3s ease,
+              color 0.3s ease, box-shadow 0.3s ease;
+}
+.btn-view-details span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background: var(--gold);
+  color: #ffffff;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+.btn-view-details:hover {
+  background: var(--gold);
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(245,166,35,0.45);
+}
+.btn-view-details:hover span {
+  background: rgba(255,255,255,0.30);
+  transform: translateX(3px);
+}
+
+/* ── HOVER STATE on card ── */
+.service-card:hover .service-card-img img {
+  filter: blur(2px) brightness(0.75);
+  transform: scale(1.04);
+}
+
+/* Show overlay */
+.service-card:hover .service-card-overlay {
+  opacity: 1;
+}
+
+/* Slide button up on hover */
+.service-card:hover .btn-view-details {
+  transform: translateY(0);
+}
+
+/* On hover: expand corners to full border */
+.service-card:hover .service-card-img::before,
+.service-card:hover .service-card-img::after,
+.service-card:hover .service-card-img .corner-tr,
+.service-card:hover .service-card-img .corner-bl {
+  width: calc(100% - 24px);
+  height: calc(100% - 24px);
+}
+
+/* ── Card body (title + description) ── */
+.service-card-body {
+  padding: 18px 4px 8px;
+}
+.service-card-body h3 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--navy);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.service-card-body p {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .services-section { padding: 50px 20px 60px; }
+}
+
+
+/* next section */
+/* =====================================================
+   TRUSTED BANNER
+   ===================================================== */
+.trusted-banner {
+  background: #0d1b35;
+  padding: 48px 48px;
+}
+.trusted-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+.trusted-icon {
+  font-size: 90px;
+  line-height: 1;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 12px rgba(245,166,35,0.4));
+  animation: handshakeBounce 2.5s ease-in-out infinite;
+}
+@keyframes handshakeBounce {
+  0%, 100% { transform: rotate(-5deg) scale(1);   }
+  50%       { transform: rotate(5deg)  scale(1.06); }
+}
+.trusted-text h2 {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(22px, 3vw, 36px);
+  color: var(--gold);
+  margin-bottom: 14px;
+  line-height: 1.25;
+}
+.trusted-text p {
+  font-size: 15px;
+  color: rgba(255,255,255,0.80);
+  line-height: 1.75;
+  max-width: 700px;
+}
+
+/* =====================================================
+   WHY CHOOSE US
+   ===================================================== */
+.why-section {
+  background: #ffffff;
+  padding: 72px 48px 80px;
+}
+.why-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.why-title {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(26px, 3.5vw, 38px);
+  color: var(--navy);
+  text-align: center;
+  margin-bottom: 12px;
+}
+.why-sub {
+  text-align: center;
+  font-size: 15px;
+  color: var(--text-muted);
+  margin-bottom: 48px;
+}
+
+/* ── Grids ── */
+.why-grid {
+  display: grid;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+.why-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.why-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 0;
+}
+
+/* ── Card ── */
+.why-card {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1.5px solid #e5e7eb;
+  border-left: 4px solid var(--gold);
+  padding: 32px 28px;
+  position: relative;
+  transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+}
+.why-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 36px rgba(13,27,53,0.10);
+}
+
+/* Featured (middle) card — elevated shadow by default */
+.why-card-featured {
+  box-shadow: 0 8px 40px rgba(13,27,53,0.13);
+  border-left: 4px solid var(--gold);
+  border-top: 1.5px solid #e5e7eb;
+  border-right: 1.5px solid #e5e7eb;
+  border-bottom: 1.5px solid #e5e7eb;
+}
+.why-card-featured:hover {
+  box-shadow: 0 16px 48px rgba(13,27,53,0.18);
+}
+
+/* ── Gold icon box ── */
+.why-icon-box {
+  width: 52px;
+  height: 52px;
+  background: var(--gold);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+  flex-shrink: 0;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+.why-card:hover .why-icon-box {
+  background: var(--gold-dark);
+  transform: scale(1.08);
+}
+
+/* ── Card text ── */
+.why-card h3 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--navy);
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+.why-card p {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.70;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media (max-width: 900px) {
+  .trusted-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 24px;
+  }
+  .trusted-icon { font-size: 70px; }
+  .why-grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .why-grid-2 { grid-template-columns: 1fr; max-width: 100%; }
+}
+@media (max-width: 600px) {
+  .trusted-banner { padding: 40px 20px; }
+  .why-section     { padding: 50px 20px 60px; }
+  .why-grid-3      { grid-template-columns: 1fr; }
+}
+
+
+/* how it works section */
+/* ================= HOW IT WORKS ================= */
+.how-it-works {
+  padding: 10px 100px;
+  text-align: center;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #777;
+  margin-bottom: 30px;
+}
+
+.timeline {
+  position: relative;
+}
+
+.timeline::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  background: #ddd;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 1fr 80px 1fr;
+  align-items: center;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.col {
+  padding: 10px 20px;
+}
+
+.image img {
+  max-width: 350px;
+  /* width: 100%; */
+}
+
+.text h3 {
+  color: #f59e0b;
+  margin-bottom: 10px;
+}
+
+/* alignment */
+.left {
+  text-align: right;
+}
+
+.right {
+  text-align: left;
+}
+
+/* center circle */
+.circle {
+  background: #f59e0b;
+  color: #fff;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: auto;
+  z-index: 2;
+  position: relative;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .timeline::after {
+    left: 20px;
+  }
+
+  .step {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-left: 40px;
+  }
+
+  .content {
+    width: 100%;
+  }
+
+  .circle {
+    left: 20px;
+    transform: none;
+  }
+}
+
+/* testimonials */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.testimonial-section {
+  background: #0c1a2c;
+  color: #fff;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.testimonial-section h2 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #b0b8c5;
+  margin-bottom: 40px;
+}
+
+.testimonial-container {
+  position: relative;
+  max-width: 800px;
+  margin: auto;
+  overflow: hidden;
+}
+
+.testimonial-slider {
+  display: flex;
+  transition: transform 0.6s ease-in-out;
+}
+
+.testimonial-card {
+  min-width: 100%;
+  background: #2c3a4d;
+  padding: 40px;
+  border-radius: 20px;
+  text-align: left;
+}
+
+.quote {
+  font-size: 60px;
+  color: #ffc107;
+}
+
+.stars {
+  color: #ffc107;
+  margin: 10px 0;
+  font-size: 18px;
+}
+
+.testimonial-card p {
+  color: #d1d5db;
+  line-height: 1.6;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.user img {
+width: 50px;
+height: 50px;
+  border-radius: 50%;
+  margin-right: 15px;
+}
+
+.user h4 {
+  margin: 0;
+}
+
+.user span {
+  font-size: 14px;
+  color: #b0b8c5;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+  gap: 15px;
+}
+
+/* Remove old absolute positioning */
+.prev, .next {
+  position: static;
+  background: #1f2a3c;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 50%;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.prev:hover, .next:hover {
+  background: #ffc107;
+  color: #000;
+}
+
+
+/* Dots */
+.dots {
+  margin-top: 20px;
+}
+
+.dots span {
+  height: 8px;
+  width: 8px;
+  margin: 0 5px;
+  display: inline-block;
+  background: #ccc;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.dots .active {
+  background: #ffc107;
+  width: 20px;
+  border-radius: 10px;
+}
+
+/* Stats */
+.stats {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 60px;
+  flex-wrap: wrap;
+}
+
+.stats h3 {
+  color: #ffc107;
+  font-size: 28px;
+}
+
+.stats p {
+  color: #b0b8c5;
+}
+
+/* infinite */
+.partners-section {
+  background: #f3f3f3;
+  text-align: center;
+  padding: 70px 20px;
+}
+
+.partners-section h2 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.partners-section p {
+  color: #555;
+  margin-bottom: 40px;
+}
+
+/* Slider */
+.logo-slider {
+  overflow: hidden;
+  position: relative;
+}
+
+/* Track (moving container) */
+.logo-track {
+  display: flex;
+  width: calc(200%); /* because duplicated */
+  animation: scroll 20s linear infinite;
+}
+
+/* Each logo card */
+.logo {
+  min-width: 200px;
+  margin: 0 15px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo img {
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Animation */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Optional: Pause on hover */
+.logo-slider:hover .logo-track {
+  animation-play-state: paused;
+}
+
+
+/* last section */
+.cta-section {
+  position: relative;
+  background: url("{% static 'website/images/lasthome.png' %}") center/cover no-repeat;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Dark overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 20, 40, 0.75);
+}
+
+/* Content */
+.cta-content {
+  position: relative;
+  max-width: 800px;
+  z-index: 2;
+}
+
+.cta-content h2 {
+  font-size: 40px;
+  line-height: 1.4;
+}
+
+.highlight {
+  color: #fbbf24;
+}
+
+
+/* Paragraph */
+.cta-content p {
+  margin: 20px 0;
+  color: #d1d5db;
+  line-height: 1.6;
+}
+
+/* Button */
+.cta-btn {
+  background: #f59e0b;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  color: #000;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.cta-btn span {
+  margin-left: 10px;
+}
+
+.cta-btn:hover {
+  background: #ffb703;
+}
+
+/* Features */
+.cta-features {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  font-size: 14px;
+}
+
+.cta-features span {
+  color: white
+}
+
+/* 90 degree */
+.vr-section {
+  position: relative;
+  background: url("{% static 'website/images/lasthome.png' %}") center/cover no-repeat;
+  padding: 100px 50px;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 20, 40, 0.75);
+}
+
+/* Layout */
+.vr-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 2;
+}
+
+/* LEFT */
+.vr-left {
+  max-width: 500px;
+}
+
+.vr-left h2 {
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.vr-left p {
+  color: #d1d5db;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.vr-left ul {
+  list-style: none;
+  padding: 0;
+}
+
+.vr-left li {
+  margin: 10px 0;
+  position: relative;
+  padding-left: 20px;
+}
+
+.vr-left li::before {
+  content: "●";
+  color: #fbbf24;
+  position: absolute;
+  left: 0;
+}
+
+/* Button */
+.cta-btn {
+  margin-top: 20px;
+  background: #f59e0b;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* RIGHT */
+.vr-right {
+  perspective: 1000px;
+}
+
+/* Image card with tilt */
+.image-card {
+  position: relative;
+  background: #fff;
+  padding: 20px;
+  border-radius: 20px;
+
+  transform: rotate(-6deg);
+  transform-style: preserve-3d;
+
+  animation: tiltCross 4s ease-in-out infinite;
+}
+
+/* Image */
+.image-card img {
+  width: 400px;
+  border-radius: 10px;
+}
+
+/* Floating animation */
+.vr-right {
+  perspective: 1000px;
+}
+
+.image-card {
+  position: relative;
+  background: #fff;
+  padding: 20px;
+  border-radius: 20px;
+
+  transform: rotate(-6deg);
+  transform-style: preserve-3d;
+
+  animation: cornerTilt 4s ease-in-out infinite;
+}
+
+/* Corner tilt animation */
+@keyframes cornerTilt {
+  0% {
+    transform: rotate(-6deg) rotateX(0deg) rotateY(0deg);
+  }
+
+  25% {
+    transform: rotate(-6deg) rotateX(5deg) rotateY(5deg);
+    /* top-left up, bottom-right down */
+  }
+
+  50% {
+    transform: rotate(-6deg) rotateX(0deg) rotateY(0deg);
+  }
+
+  75% {
+    transform: rotate(-6deg) rotateX(-5deg) rotateY(-5deg);
+    /* top-right up, bottom-left down */
+  }
+
+  100% {
+    transform: rotate(-6deg) rotateX(0deg) rotateY(0deg);
+  }
+}
+
+/* Stats */
+.stat {
+  position: absolute;
+  background: rgba(255,255,255,0.9);
+  color: #000;
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.stat-top {
+  top: 20px;
+  right: -20px;
+}
+
+.stat-bottom {
+  bottom: 20px;
+  left: -20px;
+}
+
+/* Text styles */
+.stat strong {
+  display: block;
+  font-size: 20px;
+  color: #f59e0b;
+}
+
+.stat span {
+  font-size: 12px;
+}
+
+
+</style>
+
+<!-- HERO -->
+<section class="hero">
+
+  <!-- Background -->
+   <div class="hero-bg-wrapper">
+    <img src="{% static 'website/images/homebanner.png' %}" class="hero-bg-img">
+  </div>
+
+  <!-- Overlay -->
+  <div class="hero-overlay"></div>
+
+  <!-- Content -->
+  <div class="hero-content">
+
+    <!-- LEFT -->
+    <div class="hero-text">
+      <h1 class="hero-title">
+        Build Your Future with<br>
+        <span class="hero-highlight">Confidence</span>
+      </h1>
+      <p class="hero-subtitle">
+        Premium construction materials with guaranteed quality checks,
+        price protection, and 24/7 project tracking.
+      </p>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="consultation-card">
+      <h3 class="card-title">Talk to Our Expert</h3>
+
+      <input type="text" class="form-input" placeholder="Name">
+
+      <div class="phone-group">
+        <span class="phone-flag">🇮🇳 +91</span>
+        <input type="tel" class="form-input" placeholder="Phone Number">
+      </div>
+
+      <label class="form-label">Project Type</label>
+      <select class="form-select">
+        <option>Select type</option>
+        <option>Residential</option>
+        <option>Commercial</option>
+      </select>
+
+      <label class="form-label">Location</label>
+      <select class="form-select">
+        <option>Chennai</option>
+        <option>Salem</option>
+      </select>
+
+      <button class="btn-book">Book Free Consultation →</button>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- our services -->
+ <!-- ===== OUR SERVICES SECTION ===== -->
+<!-- Paste this in home.html replacing your current services section -->
+
+<section class="services-section">
+  <h2 class="section-title">Our Services</h2>
+
+  <div class="services-grid">
+
+    <!-- Card 1 -->
+    <div class="service-card">
+      <div class="service-card-img">
+        <img src="{% static 'website/images/c1.png' %}" alt="Residential Construction"/>
+        <div class="service-card-overlay">
+          <a href="#" class="btn-view-details">View Details <span>&#8250;</span></a>
+        </div>
+      </div>
+      <div class="service-card-body">
+        <h3>Residential Construction</h3>
+        <p>Custom-built homes with quality materials and timely delivery.</p>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="service-card">
+      <div class="service-card-img">
+        <img src="{% static 'website/images/c2.png' %}" alt="Commercial Construction"/>
+        <div class="service-card-overlay">
+          <a href="#" class="btn-view-details">View Details <span>&#8250;</span></a>
+        </div>
+      </div>
+      <div class="service-card-body">
+        <h3>Commercial Construction</h3>
+        <p>Modern and durable spaces designed for business growth.</p>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="service-card">
+      <div class="service-card-img">
+        <img src="{% static 'website/images/c3.png' %}" alt="Maintenance Services"/>
+        <div class="service-card-overlay">
+          <a href="#" class="btn-view-details">View Details <span>&#8250;</span></a>
+        </div>
+      </div>
+      <div class="service-card-body">
+        <h3>Maintenance Services</h3>
+        <p>Complete repair and upkeep solutions for your property.</p>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="service-card">
+      <div class="service-card-img">
+        <img src="{% static 'website/images/c4.png' %}" alt="Interior Planning"/>
+        <div class="service-card-overlay">
+          <a href="#" class="btn-view-details">View Details <span>&#8250;</span></a>
+        </div>
+      </div>
+      <div class="service-card-body">
+        <h3>Interior Planning & Designing</h3>
+        <p>Elegant interiors that blend aesthetics with functionality.</p>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="service-card">
+      <div class="service-card-img">
+        <img src="{% static 'website/images/c5.png' %}" alt="Renovation"/>
+        <div class="service-card-overlay">
+          <a href="#" class="btn-view-details">View Details <span>&#8250;</span></a>
+        </div>
+      </div>
+      <div class="service-card-body">
+        <h3>Renovation & Remodeling</h3>
+        <p>Transform your space with modern designs and craftsmanship.</p>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="service-card">
+      <div class="service-card-img">
+        <img src="{% static 'website/images/c6.png' %}" alt="Architectural Plans"/>
+        <div class="service-card-overlay">
+          <a href="#" class="btn-view-details">View Details <span>&#8250;</span></a>
+        </div>
+      </div>
+      <div class="service-card-body">
+        <h3>Architectural Plans & Approvals</h3>
+        <p>Professional plans and approvals handled end-to-end.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- next section -->
+ <!-- ===== TRUSTED BANNER ===== -->
+<section class="trusted-banner">
+  <div class="trusted-container">
+    <div class="trusted-icon">
+      🤝
+    </div>
+    <div class="trusted-text">
+      <h2>Trusted by 500+ Happy Clients Across India</h2>
+      <p>From independent homes to large commercial projects, we have successfully delivered spaces that stand strong and inspire confidence.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY CHOOSE US ===== -->
+<section class="why-section">
+  <div class="why-container">
+    <h2 class="why-title">Why Choose Us</h2>
+    <p class="why-sub">Comprehensive solutions designed for modern construction projects</p>
+
+    <!-- Row 1: 3 cards -->
+    <div class="why-grid why-grid-3">
+
+      <div class="why-card">
+        <div class="why-icon-box">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <h3>Guaranteed Price Protection</h3>
+        <p>No hidden costs. No surprises. Transparent and detailed quotations before project start.</p>
+      </div>
+
+      <div class="why-card why-card-featured">
+        <div class="why-icon-box">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+            <circle cx="12" cy="12" r="10"/>
+          </svg>
+        </div>
+        <h3>440+ Quality Checks</h3>
+        <p>Every stage of construction undergoes strict quality inspection.</p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon-box">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <h3>Timely Delivery</h3>
+        <p>We follow structured planning and milestone tracking to ensure on-time completion.</p>
+      </div>
+
+    </div>
+
+    <!-- Row 2: 2 cards centered -->
+    <div class="why-grid why-grid-2">
+
+      <div class="why-card">
+        <div class="why-icon-box">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="2"/>
+            <line x1="2" y1="10" x2="22" y2="10"/>
+          </svg>
+        </div>
+        <h3>Payment in Stages</h3>
+        <p>Pay in flexible construction-linked stages for financial convenience.</p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon-box">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="2"/>
+            <circle cx="12" cy="12" r="6"/>
+            <circle cx="12" cy="12" r="10"/>
+          </svg>
+        </div>
+        <h3>24/7 Real-Time Tracking</h3>
+        <p>Monitor your project progress digitally from anywhere.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 90 degree -->
+ <section class="vr-section">
+  <div class="overlay"></div>
+
+  <div class="vr-container">
+
+    <!-- LEFT CONTENT -->
+    <div class="vr-left">
+      <h2>Experience Your Project in Virtual Reality</h2>
+
+      <p>
+        Walk through your construction project before it's built. Our VR technology lets you
+        visualize every detail, make changes in real-time, and ensure everything meets your expectations.
+      </p>
+
+      <ul>
+        <li>Immersive 3D visualization</li>
+        <li>Real-time modifications</li>
+        <li>Multi-user collaboration</li>
+        <li>Cost-saving insights</li>
+      </ul>
+
+      <button class="cta-btn">Book Free Consultation ›</button>
+    </div>
+
+    <!-- RIGHT IMAGE -->
+    <div class="vr-right">
+      <div class="image-card">
+        <img src="{% static 'website/images/90degree.png'%}" alt="building">
+
+        <!-- Floating stats -->
+        <div class="stat stat-top">Active Projects <strong>1,247</strong></div>
+        <div class="stat stat-bottom">98% <span>Satisfaction rate</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- how its works -->
+<section class="how-it-works">
+  <div class="container">
+    <h2>How It Works</h2>
+    <p class="subtitle">A streamlined process designed for efficiency and transparency</p>
+
+    <div class="timeline">
+
+      <!-- Step 1 -->
+      <div class="step">
+        <div class="col image left">
+          <img src="{% static 'website/images/how1.png' %}" />
+        </div>
+
+        <div class="circle">1</div>
+
+        <div class="col text right">
+          <h3>Technical Consultation</h3>
+          <p>Share your vision for your dream home with our experienced
+architects. Leveraging advanced technology and extensive
+design & construction expertise, we provide tailored solutions
+that meet your specific requirements and budget, transforming
+your vision into a reality.</p>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step">
+        <div class="col text left">
+          <h3>Booking</h3>
+          <p>Secure your building construction project with us by paying a
+nominal booking fee of just 0.5% of the total construction cost.
+This ensures a fixed per square foot price, protecting you from
+any fluctuations until project completion. Once booked, you'll
+receive a Order ID and gain access to a cutting-edge project
+dashboard, where you can monitor progress and receive regular
+updates from our skilled building construction team.</p>
+        </div>
+
+        <div class="circle">2</div>
+
+        <div class="col image right">
+          <img src="{% static 'website/images/how2.png' %}" />
+        </div>
+      </div>
+
+
+       <div class="step">
+        <div class="col image left">
+          <img src="{% static 'website/images/how3.png' %}" />
+        </div>
+
+        <div class="circle">3</div>
+
+        <div class="col text right">
+          <h3>Design and Planning</h3>
+          <p>Collaborate with our highly skilled architects to design your
+home that reflects your personal style and functional needs. Our
+design process incorporates the latest technology to develop
+precise architectural plans, which are then handed over to our
+experienced Civil Engineers for Structural and MEP Drawings.
+Upon approval of these plans, Our Al seamlessly schedules the
+project and transitions it to the construction phase.</p>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step">
+        <div class="col text left">
+          <h3>Home Construction</h3>
+          <p>Experience the construction of your dream home with our skilled
+team, utilizing state-of-the-art technology to ensure the highest
+standards of quality and safety. Benefit from continuous
+inspections with over 440+ quality checks, and stay informed
+with regular updates through your real-time construction project
+dashboard..</p>
+        </div>
+
+        <div class="circle">4</div>
+
+        <div class="col image right">
+          <img src="{% static 'website/images/how4.png' %}" />
+        </div>
+      </div>
+
+
+      <div class="step">
+        <div class="col image left">
+          <img src="{% static 'website/images/how5.png' %}" />
+        </div>
+
+        <div class="circle">5</div>
+
+        <div class="col text right">
+          <h3>Move-in</h3>
+          <p>Move into your new home with a 10-year structural warranty. Our
+commitment to quality and customer satisfaction continues even
+after project completion. Post-construction, our experienced
+team is available for any service and maintenance needs.
+Additionally, you can opt for our advanced maintenance package
+to ensure long-term durability and peace of mind..</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- testimnials -->
+ <section class="testimonial-section">
+  <h2>What Our Clients Say</h2>
+  <p class="subtitle">Trusted by industry leaders across the construction sector</p>
+
+  <div class="testimonial-container">
+    <div class="testimonial-slider" id="slider">
+
+      <!-- Card 1 -->
+      <div class="testimonial-card">
+        <div class="quote">“</div>
+        <div class="stars">★★★★★</div>
+        <p>
+          Their team handled everything from design to approvals. Professional engineers and smooth execution made the entire process stress-free.
+        </p>
+
+        <div class="user">
+          <img src="{% static 'website/images/testi1.jpg'%}">
+          <div>
+            <h4>Arjun Mehta</h4>
+            <span>Commercial Office Space – Hyderabad</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="testimonial-card">
+        <div class="quote">“</div>
+        <div class="stars">★★★★★</div>
+        <p>
+          Excellent service and timely delivery. Highly professional team with great attention to detail.
+        </p>
+
+        <div class="user">
+          <img src="{% static 'website/images/tasti2.avif'%}">
+          <div>
+            <h4>Rahul Sharma</h4>
+            <span>Residential Project – Chennai</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="testimonial-card">
+        <div class="quote">“</div>
+        <div class="stars">★★★★★</div>
+        <p>
+          From planning to execution, everything was seamless. Highly recommend their services!
+        </p>
+
+        <div class="user">
+          <img src="{% static 'website/images/testi3.webp'%}">
+          <div>
+            <h4>Priya Verma</h4>
+            <span>Villa Project – Bangalore</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="testimonial-card">
+        <div class="quote">“</div>
+        <div class="stars">★★★★★</div>
+        <p>
+          Excellent service and timely delivery. Highly professional team with great attention to detail.
+        </p>
+
+        <div class="user">
+          <img src="{% static 'website/images/testi4.avif'%}">
+          <div>
+            <h4>Rahul Sharma</h4>
+            <span>Residential Project – Chennai</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    
+    <!-- Dots -->
+    <div class="controls">
+  <button class="prev">&#10094;</button>
+  <div class="dots" id="dots"></div>
+  <button class="next">&#10095;</button>
+</div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div><h3>500+</h3><p>Happy Clients</p></div>
+    <div><h3>1,200+</h3><p>Projects Completed</p></div>
+    <div><h3>98.5%</h3><p>Satisfaction Rate</p></div>
+    <div><h3>24/7</h3><p>Support Available</p></div>
+  </div>
+</section>
+
+<section class="partners-section">
+  <h2>Our Banking Partners</h2>
+  <p>Helping customers get easy access of home construction loans</p>
+
+  <div class="logo-slider">
+    <div class="logo-track">
+
+      <!-- Original Logos -->
+      <div class="logo"><img src="{% static 'website/images/infi1.webp'%}"></div>
+      <div class="logo"><img src="{% static 'website/images/infi2.webp'%}"></div>
+      <div class="logo"><img src="{% static 'website/images/infi3.webp'%}"></div>
+      <div class="logo"><img src="{% static 'website/images/infi4.webp'%}"></div>
+      <div class="logo"><img src="{% static 'website/images/infi5.webp'%}"></div>
+      <div class="logo"><img src="{% static 'website/images/infi6.webp'%}"></div>
+     
+
+      <!-- Duplicate (IMPORTANT for infinite loop) -->
+    <div class="logo"><img src="{% static 'website/images/infi1.webp'%}"></div>
+      <div class="logo"><img src="{% static 'website/images/infi2.webp'%}"></div>
+      <div class="logo"><img src="{% static 'website/images/infi3.webp'%}"></div>
+      <div class="logo"><img src="{% static 'website/images/infi4.webp'%}"></div>
+      <div class="logo"><img src="{% static 'website/images/infi5.webp'%}"></div>
+      <div class="logo"><img src="{% static 'website/images/infi6.webp'%}"></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- last section -->
+ <section class="cta-section">
+  <div class="overlay"></div>
+
+  <div class="cta-content">
+    <h2>
+      <span class="dot"></span>
+      Ready to Transform Your <br>
+      <span class="highlight">Construction Project?</span>
+    </h2>
+
+    <p>
+      Join hundreds of successful projects built with premium materials, expert guidance,
+      and unmatched reliability. Get started in minutes with our streamlined process.
+    </p>
+
+    <button class="cta-btn">
+      Book Free Consultation <span>›</span>
+    </button>
+
+    <div class="cta-features">
+      <span>● ISO Certified</span>
+      <span>● Quality Assured</span>
+      <span>● Trusted Partner</span>
+    </div>
+  </div>
+
+  <!-- Curved bottom -->
+  <div class="curve"></div>
+</section>
+
+
+<script>
+  const slider = document.getElementById("slider");
+const slides = document.querySelectorAll(".testimonial-card");
+const dotsContainer = document.getElementById("dots");
+
+let index = 0;
+
+// Create dots
+slides.forEach((_, i) => {
+  const dot = document.createElement("span");
+  dot.addEventListener("click", () => goToSlide(i));
+  dotsContainer.appendChild(dot);
+});
+
+const dots = document.querySelectorAll(".dots span");
+
+function updateSlider() {
+  slider.style.transform = `translateX(-${index * 100}%)`;
+
+  dots.forEach(dot => dot.classList.remove("active"));
+  dots[index].classList.add("active");
+}
+
+function nextSlide() {
+  index = (index + 1) % slides.length;
+  updateSlider();
+}
+
+function prevSlide() {
+  index = (index - 1 + slides.length) % slides.length;
+  updateSlider();
+}
+
+function goToSlide(i) {
+  index = i;
+  updateSlider();
+}
+
+// Buttons
+document.querySelector(".next").onclick = nextSlide;
+document.querySelector(".prev").onclick = prevSlide;
+
+// Auto Slide (every 3 sec)
+setInterval(nextSlide, 3000);
+
+// Init
+updateSlider();
+</script>
+
+</body>
+</html>
+
+
+
+{% endblock %}

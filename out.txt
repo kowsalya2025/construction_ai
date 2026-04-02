@@ -1,0 +1,11 @@
+Testing valid models...
+SUCCESS gemini-2.5-flash
+FAILED gemini-2.0-flash-lite: 429 - {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on t
+ERROR gemini-flash-latest: The read operation timed out
+FAILED gemini-1.5-flash: 404 - {
+  "error": {
+    "code": 404,
+    "message": "models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. 

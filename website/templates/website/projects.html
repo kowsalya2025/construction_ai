@@ -1,0 +1,490 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .projects {
+  padding: 80px 60px;
+  background: #f5f5f5;
+  text-align: center;
+}
+.banner {
+     padding: 80px 60px;
+      position: relative;
+      width: 100%;
+      height: 400px; /* adjust to match your image height */
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+ 
+    /* ── Background image ── */
+.banner__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+ 
+    /* Dark overlay to match the blue-tinted dimming in the original */
+  .banner__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 20, 40, 0.65); /* IMPORTANT */
+  z-index: 1;
+}
+ 
+    /* Content sits above overlay */
+    .banner__content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 40px;
+      max-width: 900px;
+    }
+ 
+    .banner__title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+      font-weight: 700;
+      color: #f5c518; /* golden yellow */
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    }
+ 
+    .banner__subtitle {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      font-size: clamp(0.78rem, 1.4vw, 1rem);
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.65;
+      letter-spacing: 0.01em;
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+/* Overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 20, 40, 0.7);
+  z-index: 2;
+}
+
+/* Content */
+.hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 900px;
+  padding: 0 20px;
+}
+
+.hero-content h2 {
+  color: #fbbf24;
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.hero-content p {
+  color: #e5e7eb;
+  line-height: 1.6;
+}
+
+/* Dark overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 20, 40, 0.7);
+  z-index: 2;
+}
+
+/* Content */
+.hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 800px;
+}
+
+.hero-content h2 {
+  color: #fbbf24;
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.hero-content p {
+  color: #e5e7eb;
+  line-height: 1.6;
+}
+
+
+/* FILTER BUTTONS */
+.filters {
+  margin: 40px 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.filters button {
+  padding: 10px 25px;
+  border-radius: 25px;
+  border: 2px solid #f59e0b;
+  background: transparent;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* ACTIVE BUTTON */
+.filters .active {
+  background: #fff;
+  box-shadow: 0 5px 0 #f59e0b;
+}
+
+/* GRID */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* CARD */
+.card {
+  overflow: hidden;
+  border-radius: 15px;
+  transition: 0.4s;
+}
+
+/* IMAGE */
+.card img {
+  width: 100%;
+  display: block;
+  transition: 0.4s;
+}
+
+/* HOVER EFFECT */
+.card:hover img {
+  transform: scale(1.05);
+}
+
+/* HIDE */
+.hide {
+  display: none;
+}
+
+
+/* last section */
+.cta-section {
+  position: relative;
+  background: url("{% static 'website/images/lasthome.png' %}") center/cover no-repeat;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Dark overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 20, 40, 0.75);
+}
+
+/* Content */
+.cta-content {
+  position: relative;
+  max-width: 800px;
+  z-index: 2;
+}
+
+.cta-content h2 {
+  font-size: 40px;
+  line-height: 1.4;
+}
+
+.highlight {
+  color: #fbbf24;
+}
+
+
+/* Paragraph */
+.cta-content p {
+  margin: 20px 0;
+  color: #d1d5db;
+  line-height: 1.6;
+}
+
+/* Button */
+.cta-btn {
+  background: #f59e0b;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  color: #000;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.cta-btn span {
+  margin-left: 10px;
+}
+
+.cta-btn:hover {
+  background: #ffb703;
+}
+
+/* Features */
+.cta-features {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  font-size: 14px;
+}
+
+.cta-features span {
+  color: white
+}
+
+
+/* last section */
+.cta-section {
+  position: relative;
+  background: url("{% static 'website/images/lasthome.png' %}") center/cover no-repeat;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Dark overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 20, 40, 0.75);
+}
+
+/* Content */
+.cta-content {
+  position: relative;
+  max-width: 800px;
+  z-index: 2;
+}
+
+.cta-content h2 {
+  font-size: 40px;
+  line-height: 1.4;
+}
+
+.highlight {
+  color: #fbbf24;
+}
+
+
+/* Paragraph */
+.cta-content p {
+  margin: 20px 0;
+  color: #d1d5db;
+  line-height: 1.6;
+}
+
+/* Button */
+.cta-btn {
+  background: #f59e0b;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  color: #000;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.cta-btn span {
+  margin-left: 10px;
+}
+
+.cta-btn:hover {
+  background: #ffb703;
+}
+/* Features */
+.cta-features {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  font-size: 14px;
+}
+
+.cta-features span {
+  color: white
+}
+</style>
+
+
+<div class="banner">
+    <div class="banner__bg" style="background-image: url('{% static "website/images/project.png" %}');"></div>
+    <div class="banner__overlay"></div>
+    <div class="banner__content">
+      <h1 class="banner__title">Building Landmarks. Delivering Excellence.</h1>
+      <p class="banner__subtitle">
+        At BluePeak Infra &amp; Constructions, every project reflects our commitment to quality, transparency, and timely
+        delivery. Explore our completed and ongoing projects across residential and commercial sectors.
+      </p>
+    </div>
+</div>
+
+<section class="projects">
+
+
+  <!-- FILTER BUTTONS -->
+  <div class="filters">
+    <button class="active" data-filter="all">All</button>
+    <button data-filter="residential">Residential</button>
+    <button data-filter="commercial">Commercial</button>
+    <button data-filter="interior">Interior</button>
+    <button data-filter="renovation">Renovation</button>
+  </div>
+
+  <!-- CARDS -->
+  <div class="project-grid">
+
+    <div class="card" data-category="residential">
+      <img src="{% static 'website/images/pr1.png'%}">
+      <div>
+        <h3></h3>
+        <h6></h6>
+        <p></p>
+      </div>
+    </div>
+
+    <div class="card" data-category="commercial">
+      <img src="{% static 'website/images/pr2.png'%}">
+    </div>
+
+    <div class="card" data-category="residential">
+      <img src="{% static 'website/images/pr3.png'%}">
+    </div>
+
+    <div class="card" data-category="interior">
+      <img src="{% static 'website/images/pr4.png'%}">
+    </div>
+
+    <div class="card" data-category="interior">
+      <img src="{% static 'website/images/pr5.png'%}">
+    </div>
+
+    <div class="card" data-category="renovation">
+      <img src="{% static 'website/images/pr6.png'%}">
+    </div>
+
+  </div>
+
+</section>
+
+<!-- last section -->
+ <section class="cta-section">
+  <div class="overlay"></div>
+
+  <div class="cta-content">
+    <h2>
+      <span class="dot"></span>
+      Ready to Transform Your <br>
+      <span class="highlight">Construction Project?</span>
+    </h2>
+
+    <p>
+      Join hundreds of successful projects built with premium materials, expert guidance,
+      and unmatched reliability. Get started in minutes with our streamlined process.
+    </p>
+
+    <button class="cta-btn">
+      Book Free Consultation <span>›</span>
+    </button>
+
+    <div class="cta-features">
+      <span>● ISO Certified</span>
+      <span>● Quality Assured</span>
+      <span>● Trusted Partner</span>
+    </div>
+  </div>
+
+  <!-- Curved bottom -->
+  <div class="curve"></div>
+</section>
+
+
+<!-- last section -->
+ <section class="cta-section">
+  <div class="overlay"></div>
+
+  <div class="cta-content">
+    <h2>
+      <span class="dot"></span>
+      Ready to Transform Your <br>
+      <span class="highlight">Construction Project?</span>
+    </h2>
+
+    <p>
+      Join hundreds of successful projects built with premium materials, expert guidance,
+      and unmatched reliability. Get started in minutes with our streamlined process.
+    </p>
+
+    <button class="cta-btn">
+      Book Free Consultation <span>›</span>
+    </button>
+
+    <div class="cta-features">
+      <span>● ISO Certified</span>
+      <span>● Quality Assured</span>
+      <span>● Trusted Partner</span>
+    </div>
+  </div>
+
+  <!-- Curved bottom -->
+  <div class="curve"></div>
+</section>
+
+<script>
+    const buttons = document.querySelectorAll(".filters button");
+const cards = document.querySelectorAll(".card");
+
+buttons.forEach(btn => {
+  btn.addEventListener("click", () => {
+
+    // Active button style
+    buttons.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    const filter = btn.getAttribute("data-filter");
+
+    cards.forEach(card => {
+      const category = card.getAttribute("data-category");
+
+      if (filter === "all" || filter === category) {
+        card.classList.remove("hide");
+      } else {
+        card.classList.add("hide");
+      }
+    });
+
+  });
+});
+</script>
+
+{% endblock %}
